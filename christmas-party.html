@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b22">
+<title>Christmas Party 🎄</title>
+<style>
+  :root{--pine:#102b22;--deep:#091b16;--red:#a83232;--gold:#e7c77b;--cream:#fff6e7}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;
+    background:radial-gradient(ellipse at 50% 0%,#315c43 0,#102b22 48%,#091b16 100%);
+    display:grid;place-items:center;padding:24px;overflow-x:hidden}
+  .snow{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:
+    radial-gradient(2px 2px at 10% 20%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 70% 30%,#fff 99%,transparent),
+    radial-gradient(1.5px 1.5px at 40% 75%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 88% 82%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 25% 55%,#fff 99%,transparent);
+    background-size:190px 190px;animation:snow 18s linear infinite}
+  @keyframes snow{to{background-position:0 190px}}
+  .card{width:min(100%,560px);position:relative;text-align:center;padding:30px 25px 28px;
+    border:1px solid rgba(231,199,123,.7);border-radius:22px;
+    background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(0,0,0,.18));
+    box-shadow:0 22px 70px #0008,inset 0 0 35px #e7c77b12}
+  .eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+  h1{font-size:clamp(40px,10vw,65px);line-height:.98;margin:14px 0 8px;color:#f6dfaa;text-shadow:0 3px 0 #754b26,0 0 25px #e7c77b55}
+  .script{font-style:italic;color:#fff0d2;font-size:20px}
+  .tree{width:150px;height:160px;margin:14px auto 6px;position:relative}
+  .tree:before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);
+    width:0;height:0;border-left:69px solid transparent;border-right:69px solid transparent;
+    border-bottom:140px solid #286344;filter:drop-shadow(0 7px 2px #06150f)}
+  .tree:after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:25px;height:27px;background:#81502f;border-radius:2px}
+  .star{position:absolute;z-index:2;top:-3px;left:calc(50% - 12px);color:#f5d77f;font-size:25px;text-shadow:0 0 12px #f5d77f}
+  .orn{position:absolute;z-index:2;width:11px;height:11px;border-radius:50%;background:#d64c43;box-shadow:0 0 8px #ffb4a0}
+  .o1{top:65px;left:43px}.o2{top:89px;right:35px;background:#e8c56f}.o3{top:112px;left:65px;background:#e8c56f}.o4{top:43px;right:49px}
+  .garland{position:absolute;z-index:2;left:23px;top:76px;width:104px;height:35px;border-bottom:2px solid #e8c56f;border-radius:0 0 50% 50%;transform:rotate(-8deg)}
+  .reveal{margin:18px auto 0;max-width:390px;padding:20px;border:1px solid #e7c77b66;border-radius:15px;background:#071b14aa}
+  .gift{font-size:43px;display:block;margin-bottom:6px}
+  .reveal button,.action{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#e9cf8b,#c89b4c);color:#2b1a0c;
+    font:700 14px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 5px 0 #815d2d}
+  .hidden{display:none}
+  .invite{margin-top:20px}
+  .invite h2{font-size:27px;color:#f2d89e;margin:8px 0}
+  .invite p{font:15px/1.6 Arial,sans-serif;color:#f8ead6}
+  .namebox{margin:20px auto 0;max-width:390px;text-align:left}
+  label{display:block;font:12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  input{width:100%;padding:14px 15px;border-radius:10px;border:1px solid #e7c77b88;background:#fff9ed;color:#18251d;font:16px Arial,sans-serif;outline:none}
+  .runway{height:76px;position:relative;margin-top:12px}
+  #submit{position:absolute;left:50%;top:10px;transform:translateX(-50%);min-width:130px;transition:left .14s ease,top .14s ease}
+  .note{font:12px Arial,sans-serif;color:#d7c8ac;min-height:18px;margin:3px 0}
+  .success{margin-top:14px;color:#f3d99c;font-size:20px;font-style:italic}
+  .footer{margin-top:22px;color:#d5c29d;font:11px Arial,sans-serif;letter-spacing:.12em}
+  @media(max-width:420px){.card{padding:25px 17px}.tree{transform:scale(.9);margin:8px auto}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<main class="card">
+  <div class="eyebrow">A little Christmas magic</div>
+  <h1>Merry<br>Christmas</h1>
+  <div class="script">May your night sparkle with joy ✦</div>
+  <div class="tree" aria-label="Decorated Christmas tree">
+    <span class="star">★</span><i class="orn o1"></i><i class="orn o2"></i><i class="orn o3"></i><i class="orn o4"></i><i class="garland"></i>
+  </div>
+  <section class="reveal" id="surprise">
+    <span class="gift">🎁</span>
+    <p class="script">A little surprise is waiting inside…</p>
+    <button type="button" id="revealBtn">Tap to reveal</button>
+  </section>
+  <section class="invite hidden" id="invitation">
+    <div class="eyebrow">You're invited</div>
+    <h2>Christmas Party Tonight!</h2>
+    <p>Come celebrate the most wonderful time of the year with good vibes, festive cheer and great company.</p>
+    <p><strong>Tonight · Christmas Day · 25 December</strong><br>Party details shared by your host</p>
+    <button class="action" type="button" id="joinBtn">Take Part in the Party ✨</button>
+    <div class="namebox hidden" id="nameArea">
+      <label for="guestName">First, tell us your name</label>
+      <input id="guestName" maxlength="30" autocomplete="given-name" placeholder="Your name">
+      <div class="runway"><button class="action" id="submit" type="button">Submit</button></div>
+      <p class="note" id="note" aria-live="polite">Psst… try to catch the button 😄</p>
+      <div class="success hidden" id="success"></div>
+    </div>
+  </section>
+  <div class="footer">MAY YOUR DAYS BE MERRY & BRIGHT</div>
+</main>
+<script>
+const revealBtn=document.getElementById('revealBtn');
+revealBtn.addEventListener('click',()=>{
+  document.getElementById('surprise').classList.add('hidden');
+  document.getElementById('invitation').classList.remove('hidden');
+});
+document.getElementById('joinBtn').addEventListener('click',()=>{
+  document.getElementById('nameArea').classList.remove('hidden');
+  document.getElementById('guestName').focus();
+});
+const submit=document.getElementById('submit');
+const runway=submit.parentElement;
+let attempts=0;
+function dodge(){
+  const name=document.getElementById('guestName').value.trim();
+  if(!name){document.getElementById('note').textContent='Enter your name first! Then try to catch me 😄';document.getElementById('guestName').focus();return;}
+  attempts++;
+  const maxX=Math.max(0,runway.clientWidth-submit.offsetWidth);
+  const maxY=Math.max(0,runway.clientHeight-submit.offsetHeight);
+  submit.style.transform='none';
+  submit.style.left=Math.round(Math.random()*maxX)+'px';
+  submit.style.top=Math.round(Math.random()*maxY)+'px';
+  document.getElementById('note').textContent=['Too slow! 😂','Almost got me! 🎅','This button has Christmas magic! ✨'][Math.min(attempts-1,2)];
+  if(attempts>=4){
+    submit.classList.add('hidden');
+    document.getElementById('note').classList.add('hidden');
+    const success=document.getElementById('success');
+    success.textContent='Just kidding, '+name+'! You’re invited. Merry Christmas! 🎄';
+    success.classList.remove('hidden');
+  }
+}
+submit.addEventListener('pointerenter',dodge);
+submit.addEventListener('click',dodge);
+submit.addEventListener('touchstart',(e)=>{e.preventDefault();dodge();},{passive:false});
+</script>
+</body>
+</html>
